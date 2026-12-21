@@ -1,16 +1,20 @@
 import logging, os
 
-def instantiate_logger(output_file: str):
-    log_name: str = ""
+class Logger():
+    def __init__(self, output_file: str) -> None:
+        if output_file:
+            self.log_name = f"{output_file}.txt"
+        else:
+            self.log_name = "logger.txt"
     
-    if output_file:
-        log_name = f"{output_file}.log"
-    else:
-        log_name = "logger.log"
+        if os.path.exists(self.log_name):
+            os.remove(self.log_name)
+    
+        self.logger = logging.getLogger(__name__)
+        logging.basicConfig(filename=self.log_name, format='%(asctime)s %(levelname)s: %(message)s', encoding='utf-8', level=logging.INFO)
 
-    if os.path.exists(log_name):
-        os.remove(log_name)
+    def log_info(self, log_message: str) -> None:
+        self.logger.info(log_message)
 
-    logger = logging.getLogger(__name__)
-    logging.basicConfig(filename=log_name, encoding='utf-8', level=logging.INFO)
-    return logger
+    def log_critical(self, log_message: str) -> None:
+        self.logger.critical(log_message)
