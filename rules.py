@@ -35,7 +35,7 @@ class SecretRule(Rule):
         super().__init__(rule_id, severity_level)
         self.regex = re.compile(rf"""{search_regex}""", re.IGNORECASE)
         if self.regex.groups != 2:
-            raise ValueError(f"Need two groups (prefex + secret value) defined in order to use Secret Rule. Only found {self.regex.groups} in {self.regex}.")
+            raise ValueError(f"Need two groups (prefex + secret value) defined in order to use Secret Rule class. Only found {self.regex.groups} in {self.regex}.")
 
     def inspect_line(self, line_of_text: str, file_path: Path, line_num: int) -> list[Finding]:
         findings_list, matches = [], list(self.regex.finditer(line_of_text))
