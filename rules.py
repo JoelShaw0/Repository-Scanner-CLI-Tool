@@ -20,14 +20,9 @@ class ProtocolRule(Rule):
 
     def inspect_line(self, line_of_text: str, file_path: Path, line_num: int) -> list[Finding]:
         findings_list = []
-        '''if self.search_exclusions is not None and self.protocol_pattern in self.search_exclusions:
-            for search in self.search_exclusions:
-                search_expression = re.compile(search, re.IGNORECASE)
-            return []'''
         if self.protocol_pattern.lower() in line_of_text.lower():
             new_protocol_finding = Finding(file_path, line_num, self.rule_id, self.severity_level, line_of_text.replace("\n", ""))
             findings_list.append(new_protocol_finding)
-            #print(findings_list)
         return findings_list
 
 class SecretRule(Rule):
@@ -39,14 +34,10 @@ class SecretRule(Rule):
 
     def inspect_line(self, line_of_text: str, file_path: Path, line_num: int) -> list[Finding]:
         findings_list, matches = [], list(self.regex.finditer(line_of_text))
-        #print(f"Line {line_of_text}, File Path: {file_path}, Line Number {line_num}")
-        #print(matches)
         if not matches:
             return []
         sanatized_text = self.regex.sub(r"\1 [SANITIZED]", line_of_text).replace("\n", "")
-        #print(f"Line {line_of_text}, File Path: {file_path}, Line Number {line_num}")
         new_protocol_finding = Finding(file_path, line_num, self.rule_id, self.severity_level, sanatized_text)
-        #print(new_protocol_finding)
         findings_list.append(new_protocol_finding)
         
         return findings_list
