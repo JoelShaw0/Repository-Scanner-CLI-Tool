@@ -3,7 +3,7 @@ import helper
 from logger import Logger
 from rich import print
 
-def main():
+'''def main():
     path_arg, format_arg, output_file_arg = helper.get_arguments()
     if format_arg == None and path_arg == None and output_file_arg == None:
         raise Exception("Please Provide Arguements to run scanner. Use -h or --help for help menu.")
@@ -30,4 +30,4 @@ def main():
             raise Exception("Invalid Format Argument Specified. Please choose json or csv.")
 
 
-main()
+main()'''
